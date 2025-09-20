@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transportation - DestFinder</title>
+    <link rel="stylesheet" href="{% static 'css/dest.css' %}">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">DestFinder</div>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About Us</a></li>
+                <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                {% if user.is_authenticated %}
+                <li><a href="{% url 'destination' %}">Destination</a></li>
+                <li><a href="{% url 'budget_calculator' %}">Budget Calculator</a></li>
+                <li><a href="{% url 'profile' %}">Profile</a></li>
+                {% else %}
+                <li><a href="{% url 'register' %}">Register</a></li>
+                <li><a href="{% url 'login' %}">Login</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="transport-section">
+            <h2>Transportation Options for {{ destination }}</h2>
+
+            <!-- Add transportation details here, dynamically rendering based on the destination -->
+            <p>Here you can display transportation options like bus and train schedules for {{ destination }}.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Destfinder | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // Get the 'destination' query parameter from the URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const destination = urlParams.get('destination');
+        
+        if (destination) {
+            document.querySelector('h2').innerText = "Transportation Options for " + destination;
+        } else {
+            // Handle the case if no destination is selected
+            alert("No destination selected.");
+        }
+    </script>
+</body>
+</html>

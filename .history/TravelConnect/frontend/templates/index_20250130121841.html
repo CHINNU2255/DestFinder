@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <title>DestFinder</title>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">DestFinder</div>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon"><i class="fa fa-bars"></i></label>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                {% if user.is_authenticated %}
+                <li><a href="{% url 'destination' %}">Destination</a></li>
+                <li><a href="{% url 'weather' %}">Weather</a></li>
+                <li><a href="{% url 'budget_calculator' %}">Budget Calculator</a></li>
+                <li><a href="{% url 'profile' %}">Profile</a></li>
+                {% if user.isnot_authenticated %}
+                <li><a href="{% url 'about' %}">About Us</a></li>
+                <li><a href="{% url 'contact' %}">Contact Us</a></li>
+            {% else %}
+                <li><a href="{% url 'register' %}">Register</a></li>
+                <li><a href="{% url 'login' %}">Login</a></li>
+            {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-description">
+            <div class="hero-text">
+                <h1 class="hero-title">Discover Your Destination</h1>
+                <p>Find the perfect destination, explore transportation options, connect with local guides, and check the weather.</p>
+                <div class="social">
+                    <p>Follow us on Social Media</p>
+                    <div>
+                        <a href="#"><i class="fa fa-facebook-official w3-hover-opacity icons"></i></a>
+                        <a href="#"><i class="fa fa-instagram w3-hover-opacity icons"></i></a>
+                        <a href="#"><i class="fa fa-twitter w3-hover-opacity icons"></i></a>
+                        <a href="#"><i class="fa fa-linkedin w3-hover-opacity icons"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <h2 class="title">List of Destinations</h2>
+        <div class="destinations">
+            <div class="destination">
+                <img src="{% static 'images/tpty.jpg' %}" alt="Tirupathi">
+                <h3>Tirupathi</h3>
+            </div>
+            <div class="destination">
+                <img src="{% static 'images/BZA.jpg' %}" alt="Vijayawada">
+                <h3>Vijayawada</h3>
+            </div>
+            <div class="destination">
+                <img src="{% static 'images/vizag.jpg' %}" alt="Vizag">
+                <h3>Vizag</h3>
+            </div>
+            <div class="destination">
+                <img src="{% static 'images/amaravathi.jpg' %}" alt="Amaravathi">
+                <h3>Amaravathi</h3>
+            </div>
+            <div class="destination explore-more">
+                <a href="{% if user.is_authenticated %}{% url 'destination' %}{% else %}{% url 'login' %}{% endif %}" 
+                class="explore-btn">
+                 Explore More &#9654;
+             </a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Destfinder | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            var x = document.getElementById("navDemo");
+            x.classList.toggle("w3-show");
+        }
+        document.addEventListener("DOMContentLoaded", function () {
+    // Simulating user authentication status (change to your actual login check)
+    let isAuthenticated = localStorage.getItem("isAuthenticated"); // Stored in local storage
+
+    if (isAuthenticated === "true") {
+        document.querySelectorAll(".auth-item").forEach(item => {
+            item.style.display = "inline-block"; // Show auth items
+        });
+        document.getElementById("login-item").style.display = "none"; // Hide login
+    }
+});
+
+// Example login function (Call this after successful login)
+function loginUser() {
+    localStorage.setItem("isAuthenticated", "true");
+    window.location.reload(); // Refresh to update navbar
+}
+
+// Example logout function
+function logoutUser() {
+    localStorage.removeItem("isAuthenticated");
+    window.location.reload();
+}
+function handleExploreClick() {
+    let isAuthenticated = localStorage.getItem("isAuthenticated");
+
+    if (isAuthenticated === "true") {
+        window.location.href = "{% url 'destination' %}"; // Redirect to Destinations page after login
+    } else {
+        window.location.href = "{% url 'login' %}"; // Redirect to Login page if not logged in
+    }
+}
+
+    </script>
+</body>
+</html>

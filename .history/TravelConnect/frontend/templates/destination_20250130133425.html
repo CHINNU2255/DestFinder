@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="{% static 'css/dest.css' %}">
+    <title>DestFinder - Select Destination</title>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">DestFinder</div>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon"><i class="fa fa-bars"></i></label>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About Us</a></li>
+                <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                {% if user.is_authenticated %}
+                <li><a href="{% url 'destination' %}">Destination</a></li>
+                <li><a href="{% url 'budget_calculator' %}">Budget Calculator</a></li>
+                <li><a href="{% url 'profile' %}">Profile</a></li>
+                {% else %}
+                <li><a href="{% url 'register' %}">Register</a></li>
+                <li><a href="{% url 'login' %}">Login</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="destination-section">
+            <h2 class="title">Select Your Destination</h2>
+            <div class="destination-container">
+                <label for="destination">Choose a Destination:</label>
+                <select id="destination" name="destination" onchange="showFamousPlaces()">
+                    <option value="">Select a destination</option>
+                    <option value="tirupati">Tirupati</option>
+                    <option value="vijayawada">Vijayawada</option>
+                    <option value="vizag">Visakhapatnam</option>
+                    <option value="amaravathi">Amaravathi</option>
+                    <option value="araku">Araku Valley</option>
+                </select>
+                <div id="famous-places" class="famous-places"></div>
+                <button id="check-transport" class="transport-btn" style="display:none;" onclick="checkTransportation()">Check Transportation</button>
+                <button id="check-guide" class="guide-btn" style="display:none;" onclick="checkLocalGuide()">Check Local Guide</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Destfinder | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        function showFamousPlaces() { 
+            let destination = document.getElementById("destination").value;
+            let famousPlacesDiv = document.getElementById("famous-places");
+            let transportButton = document.getElementById("check-transport");
+            let guideButton = document.getElementById("check-guide");
+    
+            // Get Django static path dynamically
+            let staticPath = "{% static 'images/' %}";  
+    
+            let places = {
+                "tirupati": [{name: "Tirumala Temple", img: "tpty.jpg", Description: "It is a famous Devote Place"}],
+                "vijayawada": [{name: "Kanaka Durga Temple", img: "durga.jpg"}],
+                "vizag": [{name: "RK Beach", img: "rkbeach.jpg"}],
+                "amaravathi": [{name: "Dhyana Buddha Statue", img: "buddha.jpg"}],
+                "araku": [{name: "Borra Caves", img: "borra.jpg"}]
+            };
+    
+            if (destination in places) {
+                famousPlacesDiv.innerHTML = places[destination].map(place => 
+                    `<div class='famous-place'>
+                        <img src='${staticPath}${place.img}' alt='${place.name}'>
+                        <div><strong>${place.name}</strong></div>
+                        <div><strong>${place.Description}</strong></div>
+                    </div>`).join('');
+                famousPlacesDiv.style.display = "block";
+                transportButton.style.display = "block";
+                guideButton.style.display = "block";
+            } else {
+                famousPlacesDiv.innerHTML = "";
+                famousPlacesDiv.style.display = "none";
+                transportButton.style.display = "none";
+                guideButton.style.display = "none";
+            }
+        }
+
+        function checkTransportation() { 
+            let destination = document.getElementById("destination").value;
+            
+            if (destination) {
+                // Redirect to transportation page with the selected destination as a URL parameter
+                window.location.href = "{% url 'transportation' %}?destination=" + destination;
+            }
+        }
+
+        function checkLocalGuide() {
+            let destination = document.getElementById("destination").value;
+
+            if (destination) {
+                // Redirect to local guides page with the selected destination as a URL parameter
+                window.location.href = "{% url 'guide' %}?destination=" + destination;
+            }
+        }
+    </script>
+</body>
+</html>

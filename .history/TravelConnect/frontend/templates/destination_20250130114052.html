@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="{% static 'css/dest.css' %}">
+    <title>DestFinder - Select Destination</title>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">DestFinder</div>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon"><i class="fa fa-bars"></i></label>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About Us</a></li>
+                <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                {% if user.is_authenticated %}
+                <li><a href="{% url 'destination' %}">Destination</a></li>
+                <li><a href="{% url 'budget_calculator' %}">Budget Calculator</a></li>
+                <li><a href="{% url 'profile' %}">Profile</a></li>
+                {% else %}
+                <li><a href="{% url 'register' %}">Register</a></li>
+                <li><a href="{% url 'login' %}">Login</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="destination-section">
+            <h2 class="title">Select Your Destination</h2>
+            <div class="destination-container">
+                <label for="destination">Choose a Destination:</label>
+                <select id="destination" name="destination" onchange="showFamousPlaces()">
+                    <option value="">Select a destination</option>
+                    <option value="tirupati">Tirupati</option>
+                    <option value="vijayawada">Vijayawada</option>
+                    <option value="vizag">Visakhapatnam</option>
+                    <option value="amaravathi">Amaravathi</option>
+                    <option value="araku">Araku Valley</option>
+                </select>
+                <div id="famous-places" class="famous-places"></div>
+                <button id="check-transport" class="transport-btn" style="display:none;" onclick="checkTransportation()">Check Transportation</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Destfinder | All Rights Reserved</p>
+    </footer>
+
+   <script src="{% static 'js/dest1.js' %}"></script>
+</body>
+</html>
